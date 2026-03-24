@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# 临时转录文件
+/tmp/
+
+# 个人配置（如有）
+config.local.md

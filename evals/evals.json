@@ -1,0 +1,85 @@
+{
+  "skill_name": "podcast-transcribe",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/tmp/podcast_sample_5min.m4a 帮我转录成对话文本，md 格式，区分说话人",
+      "expected_output": "应输出一个 Markdown 文件，包含：(1) 标题含播客主题，(2) 说话人元信息（主持人/嘉宾），(3) 按说话人标注的对话段落（**主持人：** / **嘉宾：**），(4) 至少 1 个主题分段标题，(5) STT 错误被修正（如 AZN→Agent, SARS→SaaS 等）",
+      "files": ["/tmp/podcast_sample_5min.m4a"],
+      "assertions": [
+        {
+          "name": "输出文件存在于正确路径",
+          "description": "在输出目录下生成了 播客转录_*.md 文件"
+        },
+        {
+          "name": "包含说话人标签",
+          "description": "输出包含 **主持人：** 或 **嘉宾：** 格式的说话人标签，至少出现 4 次以上"
+        },
+        {
+          "name": "包含主题分段标题",
+          "description": "输出包含至少 1 个 ## 二级标题"
+        },
+        {
+          "name": "开头噪音被清理",
+          "description": "输出中不包含重复的 '这不放在那里' 等录音前噪音段落"
+        },
+        {
+          "name": "STT 错误被修正",
+          "description": "输出中不出现明显的 STT 错误词（如 AZN、SARS、Mannus 未被修正的情况），或有备注说明"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "这里有个访谈录音 /tmp/podcast_sample_5min.m4a，帮我整理成可以发布的对话稿，要区分主持人和嘉宾的发言",
+      "expected_output": "应输出格式化的对话 Markdown，说话人清晰区分，语句合并为自然段落（不是碎片化的短句），内容准确反映音频中的讨论内容（AI Agent 相关话题）",
+      "files": ["/tmp/podcast_sample_5min.m4a"],
+      "assertions": [
+        {
+          "name": "语句被合并为段落",
+          "description": "输出中没有大量 2-3 字的碎片短句，说话人的发言合并成了完整段落"
+        },
+        {
+          "name": "说话人被识别",
+          "description": "输出中识别出至少 2 个不同的说话人身份"
+        },
+        {
+          "name": "内容话题正确",
+          "description": "输出内容反映了 AI Agent 相关的讨论话题（Manus、Cursor、Agent 等关键词出现）"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "https://www.xiaoyuzhoufm.com/episode/69be14822d318777c9f94f50 帮我转录",
+      "expected_output": "应先下载小宇宙音频，然后输出转录 Markdown，包含：(1) 标题含播客主题（谷歌/DeepMind/Coding 模型相关），(2) 说话人区分（Siky 和 Nate 为主持人，嘉宾为 DeepMind 研究员），(3) 按主题分段，(4) 技术术语正确（DeepMind、Coding、RLHF、Pretraining 等不出现 STT 错误版本）",
+      "files": [],
+      "assertions": [
+        {
+          "name": "输出文件存在于正确路径",
+          "description": "在输出目录下生成了 播客转录_*.md 文件"
+        },
+        {
+          "name": "包含说话人标签",
+          "description": "输出包含 **主持人：** 或 **嘉宾：** 格式的说话人标签，至少出现 4 次以上"
+        },
+        {
+          "name": "包含主题分段标题",
+          "description": "输出包含至少 1 个 ## 二级标题"
+        },
+        {
+          "name": "语句被合并为段落",
+          "description": "输出中没有大量碎片化短句，发言合并成了完整段落"
+        },
+        {
+          "name": "STT 错误被修正",
+          "description": "DeepMind 不以 '迪普麦' 等形式出现；Coding 不以 '扣电' 形式出现"
+        },
+        {
+          "name": "说话人被识别",
+          "description": "识别出至少 2 个说话人"
+        }
+      ]
+    }
+  ]
+}
